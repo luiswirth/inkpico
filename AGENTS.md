@@ -1,7 +1,6 @@
 # inkpico
 
-C firmware for a Raspberry Pi Pico W (RP2040) driving a Waveshare 5.83" e-paper V2
-(648x480, black and white), as apps on `pico-ota`.
+C firmware for the e-paper panel in my room, a Raspberry Pi Pico W (RP2040) driving a Waveshare 5.83" e-paper V2 (648x480, black and white), as apps on `pico-ota`.
 
 - `src/epd.c` is the display driver, with the pins; every other file in `src/` is an app.
 - `src/image.c` is the foundation: it shows a picture sent over HTTP, nothing more.
