@@ -12,6 +12,10 @@ flash app: build
 show file *flags:
     tools/show {{ flags }} {{ quote(file) }} {{ host }}
 
+# Shows the newest page of a folder once it changed; see tools/follow.
+follow folder:
+    tools/follow {{ quote(folder) }} {{ host }}
+
 # The program's printf output; tio reconnects across reflashes.
 monitor:
     tio $(ls /dev/cu.usbmodem* /dev/ttyACM* 2>/dev/null | head -1)
