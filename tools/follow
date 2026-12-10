@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Shows the newest HTML page of a folder on the image app, once it changed:
+# Shows the newest page of a folder on the image app, any file `show` takes,
+# by its sorted name, once it changed:
 # run it as often as wanted, such as every few minutes, and it sends only a
 # page it hasn't sent yet. Colors are dithered, since a page need not be made
 # for the panel.
@@ -11,7 +12,7 @@ folder=$1 host=$2
 state=${XDG_STATE_HOME:-$HOME/.local/state}/inkpico
 mkdir -p "$state"
 
-newest=$(find "$folder" -maxdepth 1 -name '*.html' | sort | tail -n 1)
+newest=$(find "$folder" -maxdepth 1 -type f -not -name '.*' | sort | tail -n 1)
 [[ -n $newest ]] || exit 0
 shown="$newest $(sha256sum "$newest" | cut -d ' ' -f 1)"
 [[ $(cat "$state/shown" 2>/dev/null) == "$shown" ]] && exit 0
